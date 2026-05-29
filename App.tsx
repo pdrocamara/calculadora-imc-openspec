@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Keyboard, TouchableWithoutFeedback } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Keyboard, Pressable } from 'react-native';
 
 export default function App() {
   const [weight, setWeight] = useState('');
@@ -13,7 +13,7 @@ export default function App() {
     const h = parseFloat(height.replace(',', '.'));
 
     if (isNaN(w) || isNaN(h) || w <= 0 || h <= 0) {
-      alert('Please enter valid weight and height values.');
+      alert('Por favor, insira valores válidos para peso e altura.');
       return;
     }
 
@@ -21,26 +21,26 @@ export default function App() {
     setBmi(result);
 
     if (result < 18.5) {
-      setClassification('Underweight');
+      setClassification('Abaixo do peso');
     } else if (result < 25) {
-      setClassification('Normal weight');
+      setClassification('Peso normal');
     } else if (result < 30) {
-      setClassification('Overweight');
+      setClassification('Sobrepeso');
     } else {
-      setClassification('Obesity');
+      setClassification('Obesidade');
     }
 
     Keyboard.dismiss();
   };
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <Pressable style={{ flex: 1 }} onPress={Keyboard.dismiss}>
       <View style={styles.container}>
-        <Text style={styles.title}>IMC Calculator</Text>
+        <Text style={styles.title}>Calculadora de IMC</Text>
 
         <TextInput
           style={styles.input}
-          placeholder="Weight (kg) - e.g. 70"
+          placeholder="Peso (kg) - ex: 70"
           keyboardType="numeric"
           value={weight}
           onChangeText={setWeight}
@@ -48,19 +48,19 @@ export default function App() {
 
         <TextInput
           style={styles.input}
-          placeholder="Height (m) - e.g. 1.75"
+          placeholder="Altura (m) - ex: 1,75"
           keyboardType="numeric"
           value={height}
           onChangeText={setHeight}
         />
 
         <TouchableOpacity style={styles.button} onPress={calculateIMC}>
-          <Text style={styles.buttonText}>Calculate</Text>
+          <Text style={styles.buttonText}>Calcular</Text>
         </TouchableOpacity>
 
         {bmi !== null && (
           <View style={styles.resultContainer}>
-            <Text style={styles.resultLabel}>Your BMI:</Text>
+            <Text style={styles.resultLabel}>Seu IMC:</Text>
             <Text style={styles.resultValue}>{bmi.toFixed(2)}</Text>
             <Text style={styles.classification}>{classification}</Text>
           </View>
@@ -68,7 +68,7 @@ export default function App() {
         
         <StatusBar style="auto" />
       </View>
-    </TouchableWithoutFeedback>
+    </Pressable>
   );
 }
 
